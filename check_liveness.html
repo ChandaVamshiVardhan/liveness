@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liveness Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .video-container {
+            margin: 20px 0;
+            border: 2px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+        }
+
+        #videoFeed {
+            width: 100%;
+            height: auto;
+        }
+
+        .instructions {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="instructions">
+            <h2>Liveness Detection System</h2>
+            <p>Please follow these instructions:</p>
+            <ol>
+                <li>Ensure you are in a well-lit area with a plain background</li>
+                <li>Position your face in the center of the camera</li>
+                <li>Align your face within the green box</li>
+                <li>Remain still during the liveness check</li>
+            </ol>
+        </div>
+
+        <button id="startButton" onclick="startLivenessCheck()">Start Liveness Check</button>
+        
+        <div class="video-container" id="videoContainer">
+            <img id="videoFeed" alt="Video feed">
+        </div>
+
+        <div id="status" class="status"></div>
+    </div>
+
+    <script>
+        let isCheckingLiveness = false;
+
+        function startLivenessCheck() {
+            if (!isCheckingLiveness) {
+                isCheckingLiveness = true;
+                document.getElementById('videoContainer').style.display = 'block';
+                document.getElementById('startButton').disabled = true;
+                document.getElementById('videoFeed').src = 'http://localhost:5000/video_feed';
+                document.getElementById('status').innerHTML = 'Checking liveness...';
+                document.getElementById('status').className = 'status';
+                
+                // Start the liveness check process
+                fetch('http://localhost:5000/check_liveness')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            document.getElementById('status').innerHTML = 'Liveness check completed successfully!';
+                            document.getElementById('status').className = 'status success';
+                        } else {
+                            throw new Error('Liveness check failed');
+                        }
+                    })
+                    .catch(error => {
+                        document.getElementById('status').innerHTML = 'Error during liveness check. Please try again.';
+                        document.getElementById('status').className = 'status error';
+                    })
+                    .finally(() => {
+                        isCheckingLiveness = false;
+                        document.getElementById('startButton').disabled = false;
+                    });
+            }
+        }
+    </script>
+</body>
+</html>

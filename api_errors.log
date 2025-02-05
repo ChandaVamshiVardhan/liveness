@@ -1,0 +1,5 @@
+2025-02-04 11:43:53,588 - ERROR - Error in detect_glints: too many values to unpack (expected 3)
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api1.py", line 122, in detect_glints
+    glints_detected, reflection_detected, glint_details = detect_glints_and_reflections(image)
+ValueError: too many values to unpack (expected 3)
