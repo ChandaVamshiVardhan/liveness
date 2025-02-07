@@ -203,15 +203,7 @@ def detect_glints_and_reflections(img):
     print(f"Face Classification: {results['face_classification']}")
     
     return results
-img_path = "captured_face_Green.jpg"  # Path to your image file
-img = cv2.imread(img_path)
 
-# Ensure the image is loaded correctly
-if img is not None:
-    # Call the detect_glints_and_reflections function
-    results = detect_glints_and_reflections(img)
-else:
-    print("Error: Could not load image.")
 
 # Example usage:
 # img = cv2.imread("your_image.jpg")
