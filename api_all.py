@@ -1,6 +1,7 @@
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.responses import JSONResponse
 import numpy as np
+from typing import Dict
 import cv2
 import io
 import logging
@@ -55,8 +56,9 @@ async def process_image_upload(file: UploadFile) -> np.ndarray:
         logging.error(f"Error processing image upload: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error processing image: {str(e)}")
 
+
 @app.post("/detect-spoof/", 
-    response_model=Dict[str, str],
+    response_model=Dict[str, Dict[str, str]],  # Use Dict with nested Dict as response model
     summary="Detect if an image is real or spoofed using LBP",
     description="Upload an image to check if it's a real face or a spoof attempt using LBP features"
 )
@@ -84,15 +86,17 @@ async def detect_spoof(file: UploadFile = File(...)):
         confidence_fake = probability[0] 
         confidence = probability[1] if prediction == 1 else probability[0]
         
-        
+        # Directly return the response as a dictionary
         return {
-            "prediction": "Real" if prediction == 1 else "Fake",
-            "confidence_real": f"{confidence_real:.2%}",
-            "confidence_fake": f"{confidence_fake:.2%}",
-            "threshold": "0.5",
-            "score": f"{confidence_real:.2f}"
-            
+            "LBP Algorithm": {
+                "prediction": "Real" if prediction == 1 else "Fake",
+                "confidence_real": f"{confidence_real:.2%}",
+                "confidence_fake": f"{confidence_fake:.2%}",
+                "threshold": "0.5",
+                "score": f"{confidence_real:.2f}"
+            }
         }
+
     except Exception as e:
         logging.error(f"Error in detect_spoof: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
