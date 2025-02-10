@@ -47,18 +47,43 @@
 # # Call the function with the image path
 # shadow_analysis(image_path)
 
-
 import cv2
 import numpy as np
+
+def calculate_realness_score(shadow_ratio):
+    """
+    Calculate the realness score based on the shadow ratio.
+    
+    Args:
+        shadow_ratio (float): The calculated shadow ratio (0 to 1).
+    
+    Returns:
+        float: A score between 0 and 1 representing realness.
+    """
+    if shadow_ratio < 0.10:
+        return 0.00001  # Fake (shadow too little)
+    
+    # Linear increase from 0.00001 (at 10%) to 1 (at 75%)
+    elif 0.10 <= shadow_ratio <= 0.72:
+        # Normalizing it to be between 0.00001 and 1
+        return (shadow_ratio - 0.10) / (0.72 - 0.10) * (1 - 0.00001) + 0.00001
+    
+    # Decrease after 75% shadow, return a decreasing score
+    elif shadow_ratio > 0.72:
+        # Return score between 1 and 0 as shadow increases further
+        return max(0, 1 - (shadow_ratio - 0.72) / 0.28)
+
+    return 0  # Default to 0 for cases that are outside the expected range
+
 def shadow_analysis(img):
     """
-    Perform shadow analysis on the entire image and calculate shadow metrics.
+    Perform shadow analysis on the entire image and calculate realness score.
     
     Args:
         img: numpy.ndarray - Input image
     
     Returns:
-        dict: Contains shadow_ratio and number of faces detected
+        dict: Contains realness score and number of faces detected
     """
     if img is None:
         print("Error: Invalid image!")
@@ -76,9 +101,12 @@ def shadow_analysis(img):
         print("No face detected in image.")
         return None
 
+    # List to store shadow metrics for each face
     shadow_metrics = []
+    overall_score = 0.0
+
     for (x, y, w, h) in faces:
-        # Extract the face ROI
+        # Extract the face ROI (Region of Interest)
         face_roi = gray[y:y+h, x:x+w]
 
         # Threshold to extract shadow regions
@@ -86,13 +114,26 @@ def shadow_analysis(img):
 
         # Calculate shadow ratio
         shadow_ratio = float(np.sum(thresh == 255) / (w * h))
-        
+
+        # Calculate realness score from the shadow ratio
+        realness_score = calculate_realness_score(shadow_ratio)
+
+        # Append the metrics for each face
         shadow_metrics.append({
             'face_region': {'x': int(x), 'y': int(y), 'width': int(w), 'height': int(h)},
-            'shadow_ratio': float(shadow_ratio * 100)
+            'shadow_ratio': float(shadow_ratio * 100),  # shadow ratio as percentage
+            'realness_score': realness_score
         })
 
+        # Aggregate the realness scores (average for all detected faces)
+        overall_score += realness_score
+
+    # Calculate the overall realness score (average realness score of all faces)
+    overall_score /= len(faces)
+
     return {
+        'faces_detected': len(faces),
         'shadow_metrics': shadow_metrics,
-        'faces_detected': len(faces)
+        'overall_realness_score': overall_score,  # This is the final realness score (0 to 1)
+        'threshold' :0.00001
     }
