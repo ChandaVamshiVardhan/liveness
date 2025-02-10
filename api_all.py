@@ -89,8 +89,9 @@ async def detect_spoof(file: UploadFile = File(...)):
             "prediction": "Real" if prediction == 1 else "Fake",
             "confidence_real": f"{confidence_real:.2%}",
             "confidence_fake": f"{confidence_fake:.2%}",
-            "score": f"{confidence_real:.2f}",
-            "threshold": 0.5
+            "threshold": "0.5",
+            "score": f"{confidence_real:.2f}"
+            
         }
     except Exception as e:
         logging.error(f"Error in detect_spoof: {str(e)}", exc_info=True)
@@ -110,7 +111,9 @@ async def analyze_shadows(file: UploadFile = File(...)):
             logging.error("No face detected in the image during shadow analysis")
             raise HTTPException(status_code=400, detail="No face detected in the image")
             
-        return results
+        return {
+            "shadow_analysis" : results
+        }      
         
     except Exception as e:
         logging.error(f"Error in analyze_shadows: {str(e)}", exc_info=True)
@@ -131,16 +134,20 @@ async def detect_glints(file: UploadFile = File(...)):
         # Return the complete response with all relevant details
         return {
             "faces_found": results['faces_found'],
+            "Glints":{
             "glints_detected": results['glints_detected'],
             "glint_details": results.get('glint_details', []),  
             "real_glints": results['real_glints_count'],
             "fake_glints": results['fake_glints_count'],
-            "score_glints": results['overall_score_glints'],
+            "score_glints": results['overall_score_glints']
+            },
+            "Reflections" :{
             "reflection_detected": results['reflection_detected'],
             "reflection_details": results.get('reflection_details', []),  
             "real_reflections": results['real_reflections_count'],
             "fake_reflections": results['fake_reflections_count'],
             "score_reflections": results['overall_score_reflections']
+            }
 
         }
         
