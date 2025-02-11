@@ -152,7 +152,7 @@ async def detect_glints(file: UploadFile = File(...)):
             "real_reflections": results['real_reflections_count'],
             "fake_reflections": results['fake_reflections_count'],
             "threshold": "0",
-            "score_reflections": results['overall_score_reflections']
+            "score": results['overall_score_reflections']
             }
 
         }
