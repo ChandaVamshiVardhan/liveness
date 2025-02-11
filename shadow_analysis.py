@@ -134,6 +134,6 @@ def shadow_analysis(img):
     return {
         'faces_detected': len(faces),
         'shadow_metrics': shadow_metrics,
-        'overall_realness_score': overall_score,  # This is the final realness score (0 to 1)
+        'score': overall_score,  # This is the final realness score (0 to 1)
         'threshold' :0.00001
     }
