@@ -1,0 +1,5 @@
+services:
+  face-liveness-service:
+    image: biometrics.credissuer.com/biochq/face-liveness-service:0.0.1-SNAPSHOT
+    ports:
+      - "8000:8000"
