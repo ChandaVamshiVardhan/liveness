@@ -6,6 +6,7 @@ import cv2
 import io
 import logging
 from typing import Dict, List
+from typing import Dict, Any
 from lbp_module import extract_lbp_features_from_cells, load_model
 from shadow_analysis import shadow_analysis
 from glint_reflection import detect_glints_and_reflections
@@ -56,18 +57,21 @@ async def process_image_upload(file: UploadFile) -> np.ndarray:
         logging.error(f"Error processing image upload: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error processing image: {str(e)}")
 
-
 @app.post("/detect-spoof/", 
-    response_model=Dict[str, Dict[str, str]],  # Use Dict with nested Dict as response model
-    summary="Detect if an image is real or spoofed using LBP",
-    description="Upload an image to check if it's a real face or a spoof attempt using LBP features"
+    response_model=Dict[str, Dict[str, Any]],  # Use Dict with nested Dict as response model
+    summary="Detect if an image is real or spoofed using LBP and detect glints/reflections",
+    description="Upload an image to check if it's a real face or a spoof attempt using LBP features and glints/reflection detection"
 )
 async def detect_spoof(file: UploadFile = File(...)):
     try:
+        # Step 1: Process the uploaded image
         image = await process_image_upload(file)
+        
+        # Step 2: Convert to grayscale and resize for LBP
         gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
         face_resized = cv2.resize(gray, (200, 200))
         
+        # Step 3: Extract LBP features
         features = extract_lbp_features_from_cells(
             face_resized,
             image_name=file.filename,
@@ -76,17 +80,21 @@ async def detect_spoof(file: UploadFile = File(...)):
         )
         
         if features is None:
-            logging.error("No face detected in the image")
+            logging.error("No face detected in the image during LBP feature extraction")
             raise HTTPException(status_code=400, detail="No face detected in the image")
-            
+        
+        # Step 4: Make prediction using LBP model
         features = features.reshape(1, -1)
         prediction = model.predict(features)[0]
         probability = model.predict_proba(features)[0]
         confidence_real = probability[1] 
-        confidence_fake = probability[0] 
+        confidence_fake = probability[0]
         confidence = probability[1] if prediction == 1 else probability[0]
         
-        # Directly return the response as a dictionary
+        # Step 5: Detect glints and reflections using the shadow analysis module
+        glint_results = detect_glints_and_reflections(image)
+        
+        # Step 6: Combine results into a final response
         return {
             "LBP Algorithm": {
                 "prediction": "Real" if prediction == 1 else "Fake",
@@ -94,6 +102,24 @@ async def detect_spoof(file: UploadFile = File(...)):
                 "confidence_fake": f"{confidence_fake:.2%}",
                 "threshold": "0.5",
                 "score": f"{confidence_real:.2f}"
+            },
+            "Glints and Reflections": {
+                "Glints": {
+                    "glints_detected": glint_results['glints_detected'],
+                    "glint_details": glint_results.get('glint_details', []),  
+                    "real_glints": glint_results['real_glints_count'],
+                    "fake_glints": glint_results['fake_glints_count'],
+                    "score": glint_results['overall_score_glints'],
+                    "threshold": '0'
+                },
+                "Reflections": {
+                    "reflection_detected": glint_results['reflection_detected'],
+                    "reflection_details": glint_results.get('reflection_details', []),  
+                    "real_reflections": glint_results['real_reflections_count'],
+                    "fake_reflections": glint_results['fake_reflections_count'],
+                    "score": glint_results['overall_score_reflections'],
+                    "threshold": '0'
+                }
             }
         }
 
@@ -143,16 +169,16 @@ async def detect_glints(file: UploadFile = File(...)):
             "glint_details": results.get('glint_details', []),  
             "real_glints": results['real_glints_count'],
             "fake_glints": results['fake_glints_count'],
-            "threshold": "0",
-            "score": results['overall_score_glints']
+            "score": results['overall_score_glints'],
+            "threshold": '0'
             },
             "Reflections" :{
             "reflection_detected": results['reflection_detected'],
             "reflection_details": results.get('reflection_details', []),  
             "real_reflections": results['real_reflections_count'],
             "fake_reflections": results['fake_reflections_count'],
-            "threshold": "0",
-            "score": results['overall_score_reflections']
+            "score": results['overall_score_reflections'],
+            "threshold": '0'
             }
 
         }
