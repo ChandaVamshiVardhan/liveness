@@ -60,18 +60,18 @@ def calculate_realness_score(shadow_ratio):
     Returns:
         float: A score between 0 and 1 representing realness.
     """
-    if shadow_ratio < 0.10:
-        return 0.00001  # Fake (shadow too little)
-    
-    # Linear increase from 0.00001 (at 10%) to 1 (at 75%)
-    elif 0.10 <= shadow_ratio <= 0.72:
-        # Normalizing it to be between 0.00001 and 1
-        return (shadow_ratio - 0.10) / (0.72 - 0.10) * (1 - 0.00001) + 0.00001
-    
-    # Decrease after 75% shadow, return a decreasing score
-    elif shadow_ratio > 0.72:
-        # Return score between 1 and 0 as shadow increases further
-        return max(0, 1 - (shadow_ratio - 0.72) / 0.28)
+    # Gradual realness score calculation based on shadow ratio
+    if shadow_ratio < 0.06:
+        return 1.0  # Real (shadow too little)
+    elif 0.06 <= shadow_ratio < 0.35:
+        # Gradual decrease from 1 to 0.5 as shadow ratio increases
+        return 1 - (shadow_ratio - 0.06) * (0.5 / (0.35 - 0.06))
+    elif 0.35 <= shadow_ratio < 0.80:
+        # Gradual decrease from 1 to 0.1 as shadow ratio increases
+        return 1 - (shadow_ratio - 0.35) * (0.9 / (0.80 - 0.35))
+    elif shadow_ratio >= 0.80:
+        # Gradual increase from 0.1 to 0 as shadow ratio increases
+        return 0.1 - (shadow_ratio - 0.80) * (0.1 / (1.0 - 0.80))
 
     return 0  # Default to 0 for cases that are outside the expected range
 
@@ -132,8 +132,14 @@ def shadow_analysis(img):
     overall_score /= len(faces)
 
     return {
-        'faces_detected': len(faces),
-        'shadow_metrics': shadow_metrics,
-        'score': overall_score,  # This is the final realness score (0 to 1)
-        'threshold' :0.00001
+        'Shadow Ratio' : float(shadow_ratio * 100),
+        'Score': overall_score,  # This is the final realness score (0 to 1)
+        'Threshold' : '0'
+        # 'Thresholds': {
+        #     '0-6%': 'Real (score 1)',
+        #     '6-35%': 'Gradual (score decreases)',
+        #     '35-80%': 'Real (score gradually decreases)',
+        #     '80%+': 'Fake (score gradually decreases)'
+        # }
     }
+
