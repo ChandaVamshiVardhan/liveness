@@ -211,7 +211,7 @@
 import cv2
 import numpy as np
 
-def detect_glints_and_reflections(img):
+def detect_glints_and_reflections(img, reflected_color=(255, 255, 255)):
     """
     Detect glints and specular reflections to analyze the image for real or fake faces.
 
