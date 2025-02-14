@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.responses import JSONResponse
 import numpy as np
@@ -56,11 +57,10 @@ async def process_image_upload(file: UploadFile) -> np.ndarray:
     except Exception as e:
         logging.error(f"Error processing image upload: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error processing image: {str(e)}")
-
 @app.post("/detect-spoof/", 
-    response_model=Dict[str, Dict[str, Any]],  # Use Dict with nested Dict as response model
-    summary="Detect if an image is real or spoofed using LBP and detect glints/reflections",
-    description="Upload an image to check if it's a real face or a spoof attempt using LBP features and glints/reflection detection"
+    response_model=Dict[str, Dict[str, Any]],  
+    summary="Detect if an image is real or spoofed using LBP and detect glints/reflections with shadow analysis",
+    description="Upload an image to check if it's a real face or a spoof attempt using LBP features, glints/reflection detection, and shadow analysis"
 )
 async def detect_spoof(file: UploadFile = File(...)):
     try:
@@ -92,36 +92,40 @@ async def detect_spoof(file: UploadFile = File(...)):
         confidence = probability[1] if prediction == 1 else probability[0]
         
         # Step 5: Detect glints and reflections using the shadow analysis module
-        glint_results = detect_glints_and_reflections(image,reflected_color=(255, 255, 255))
+        glint_results = detect_glints_and_reflections(image, reflected_color=(255, 255, 255))
+
+        # Step 6: Analyze shadows in the image (shadow analysis)
+        shadow_results = shadow_analysis(image)
         
-        # Step 6: Combine results into a final response
+        # Step 7: Combine results into a final response
         return {
             "LBP Algorithm": {
-                "prediction": "Real" if prediction == 1 else "Fake",
-                "confidence_real": f"{confidence_real:.2%}",
-                "confidence_fake": f"{confidence_fake:.2%}",
-                "threshold": "0.5",
-                "score": f"{confidence_real:.2f}"
+                "Prediction": "Real" if prediction == 1 else "Fake",
+                "Confidence Real": f"{confidence_real:.2%}",
+                "Confidence Fake": f"{confidence_fake:.2%}",
+                "Threshold": "0.5",
+                "Score": f"{confidence_real:.2f}"
             },
-            "Glints and Reflections": {
                 "Glints": {
-                    "glints_detected": glint_results['glints_detected'],
-                    "glint_details": glint_results.get('glint_details', []),  
-                    "real_glints": glint_results['real_glints_count'],
-                    "fake_glints": glint_results['fake_glints_count'],
-                    "score": glint_results['overall_score_glints'],
-                    "threshold": '0'
+                    "Glints Detected": glint_results['glints_detected'],
+                    "Glint Details": glint_results.get('glint_details', []),  
+                    "Real Glints": glint_results['real_glints_count'],
+                    "Fake Glints": glint_results['fake_glints_count'],
+                    "Score": glint_results['overall_score_glints'],
+                    "Threshold": '0'
                 },
                 "Reflections": {
-                    "reflection_detected": glint_results['reflection_detected'],
-                    "reflection_details": glint_results.get('reflection_details', []),  
-                    "real_reflections": glint_results['real_reflections_count'],
-                    "fake_reflections": glint_results['fake_reflections_count'],
-                    "score": glint_results['overall_score_reflections'],
-                    "threshold": '0'
+                    "Reflection Detected": glint_results['reflection_detected'],
+                    "Reflection Details": glint_results.get('reflection_details', []),  
+                    "Real Reflections": glint_results['real_reflections_count'],
+                    "Fake Reflections": glint_results['fake_reflections_count'],
+                    "Score": glint_results['overall_score_reflections'],
+                    "Threshold": '0'
                 }
-            }
+            ,
+            "Shadow Analysis": shadow_results  # Include the shadow analysis results in the response
         }
+
 
     except Exception as e:
         logging.error(f"Error in detect_spoof: {str(e)}", exc_info=True)
