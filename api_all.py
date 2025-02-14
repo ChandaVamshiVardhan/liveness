@@ -92,7 +92,7 @@ async def detect_spoof(file: UploadFile = File(...)):
         confidence = probability[1] if prediction == 1 else probability[0]
         
         # Step 5: Detect glints and reflections using the shadow analysis module
-        glint_results = detect_glints_and_reflections(image)
+        glint_results = detect_glints_and_reflections(image,reflected_color=(255, 255, 255))
         
         # Step 6: Combine results into a final response
         return {
@@ -159,7 +159,7 @@ async def detect_glints(file: UploadFile = File(...)):
         image = await process_image_upload(file)
         
         # Get results dictionary from detection function
-        results = detect_glints_and_reflections(image)
+        results = detect_glints_and_reflections(image, reflected_color=(255, 255, 255))
         
         # Return the complete response with all relevant details
         return {
