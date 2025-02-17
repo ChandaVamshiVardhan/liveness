@@ -11,7 +11,7 @@ from typing import Dict, Any
 from lbp_module import extract_lbp_features_from_cells, load_model
 from shadow_analysis import shadow_analysis
 from glint_reflection import detect_glints_and_reflections
-
+from fastapi import Query
 # Configure logging
 logging.basicConfig(
     level=logging.ERROR,
@@ -62,7 +62,7 @@ async def process_image_upload(file: UploadFile) -> np.ndarray:
     summary="Detect if an image is real or spoofed using LBP and detect glints/reflections with shadow analysis",
     description="Upload an image to check if it's a real face or a spoof attempt using LBP features, glints/reflection detection, and shadow analysis"
 )
-async def detect_spoof(file: UploadFile = File(...)):
+async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, description="Color parameter as a string")):
     try:
         # Step 1: Process the uploaded image
         image = await process_image_upload(file)
