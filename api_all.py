@@ -10,7 +10,7 @@ from typing import Dict, List
 from typing import Dict, Any
 from lbp_module import extract_lbp_features_from_cells, load_model
 from shadow_analysis import shadow_analysis
-from glints_reflection_color import detect_glints_and_reflections_and_color
+from glint_reflection_color import detect_glints_and_reflections_and_color
 
 # Configure logging
 logging.basicConfig(
