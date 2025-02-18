@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import mediapipe as mp
 
-def detect_glints_and_reflections_and_colour(img, reference_color=None):
+def detect_glints_and_reflections_and_color(img, reference_color=None):
     """
     Detect glints and reflections in the eye region for real vs. fake face analysis.
     Enhancements include adaptive thresholding, refined color matching, and improved scoring.
