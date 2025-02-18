@@ -10,7 +10,7 @@ from typing import Dict, List
 from typing import Dict, Any
 from lbp_module import extract_lbp_features_from_cells, load_model
 from shadow_analysis import shadow_analysis
-from glints_reflection_color import detect_glints_and_reflections
+from glints_reflection_color import detect_glints_and_reflections_and_color
 
 # Configure logging
 logging.basicConfig(
@@ -99,7 +99,7 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
             except ValueError:
                 raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
         
-        glint_results = detect_glints_and_reflections(image, reference_color=reference_color)
+        glint_results = detect_glints_and_reflections_and_colour(image, reference_color=reference_color)
 
 
         # Step 6: Analyze shadows in the image (shadow analysis)
@@ -186,7 +186,7 @@ async def detect_glints(file: UploadFile = File(...), color: str = Query(None, a
                 raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
         
         # Get results dictionary from detection function
-        results = detect_glints_and_reflections(image, reference_color=reference_color)
+        results = detect_glints_and_reflections_and_colour(image, reference_color=reference_color)
         
         return {
             "faces_found": results['faces_found'],
