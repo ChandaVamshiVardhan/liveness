@@ -1,5 +1,5 @@
 
-from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi import FastAPI, File, UploadFile, HTTPException, Query
 from fastapi.responses import JSONResponse
 import numpy as np
 from typing import Dict
@@ -10,8 +10,8 @@ from typing import Dict, List
 from typing import Dict, Any
 from lbp_module import extract_lbp_features_from_cells, load_model
 from shadow_analysis import shadow_analysis
-from glint_reflection import detect_glints_and_reflections
-from fastapi import Query
+from glints_reflection_color import detect_glints_and_reflections
+
 # Configure logging
 logging.basicConfig(
     level=logging.ERROR,
@@ -62,7 +62,7 @@ async def process_image_upload(file: UploadFile) -> np.ndarray:
     summary="Detect if an image is real or spoofed using LBP and detect glints/reflections with shadow analysis",
     description="Upload an image to check if it's a real face or a spoof attempt using LBP features, glints/reflection detection, and shadow analysis"
 )
-async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, description="Color parameter as a string")):
+async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, alias="reference_color")):
     try:
         # Step 1: Process the uploaded image
         image = await process_image_upload(file)
@@ -92,7 +92,15 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, de
         confidence = probability[1] if prediction == 1 else probability[0]
         
         # Step 5: Detect glints and reflections using the shadow analysis module
-        glint_results = detect_glints_and_reflections(image, reflected_color=(255, 255, 255))
+        reference_color = None
+        if color:
+            try:
+                reference_color = tuple(map(int, color.split(',')))
+            except ValueError:
+                raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
+        
+        glint_results = detect_glints_and_reflections(image, reference_color=reference_color)
+
 
         # Step 6: Analyze shadows in the image (shadow analysis)
         shadow_results = shadow_analysis(image)
@@ -112,6 +120,8 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, de
                     "Real Glints": glint_results['real_glints_count'],
                     "Fake Glints": glint_results['fake_glints_count'],
                     "Score": glint_results['overall_score_glints'],
+                    
+
                     "Threshold": '0'
                 },
                 "Reflections": {
@@ -121,8 +131,13 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, de
                     "Fake Reflections": glint_results['fake_reflections_count'],
                     "Score": glint_results['overall_score_reflections'],
                     "Threshold": '0'
-                }
-            ,
+                },
+                "Color":{
+                    
+                    "Overall Color Match Score:": glint_results['color_match_score'],
+                    "Detected Colors:": glint_results.get('detected_colors',[]),
+                    "Threshold": '0'
+                },
             "Shadow Analysis": shadow_results  # Include the shadow analysis results in the response
         }
 
@@ -158,33 +173,44 @@ async def analyze_shadows(file: UploadFile = File(...)):
     summary="Detect glints and reflections",
     description="Upload an image to detect glints and specular reflections in the face region"
 )
-async def detect_glints(file: UploadFile = File(...)):
+async def detect_glints(file: UploadFile = File(...), color: str = Query(None, alias="reference_color")):
     try:
         image = await process_image_upload(file)
         
-        # Get results dictionary from detection function
-        results = detect_glints_and_reflections(image, reflected_color=(255, 255, 255))
+        # If color is provided, process it; otherwise, use None
+        reference_color = None
+        if color:
+            try:
+                reference_color = tuple(map(int, color.split(',')))
+            except ValueError:
+                raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
         
-        # Return the complete response with all relevant details
+        # Get results dictionary from detection function
+        results = detect_glints_and_reflections(image, reference_color=reference_color)
+        
         return {
             "faces_found": results['faces_found'],
-            "Glints":{
-            "glints_detected": results['glints_detected'],
-            "glint_details": results.get('glint_details', []),  
-            "real_glints": results['real_glints_count'],
-            "fake_glints": results['fake_glints_count'],
-            "score": results['overall_score_glints'],
-            "threshold": '0'
+            "Glints": {
+                "glints_detected": results['glints_detected'],
+                "glint_details": results.get('glint_details', []),  
+                "real_glints": results['real_glints_count'],
+                "fake_glints": results['fake_glints_count'],
+                "score": results['overall_score_glints'],
+                "threshold": '0'
             },
-            "Reflections" :{
-            "reflection_detected": results['reflection_detected'],
-            "reflection_details": results.get('reflection_details', []),  
-            "real_reflections": results['real_reflections_count'],
-            "fake_reflections": results['fake_reflections_count'],
-            "score": results['overall_score_reflections'],
-            "threshold": '0'
+            "Reflections": {
+                "reflection_detected": results['reflection_detected'],
+                "reflection_details": results.get('reflection_details', []),  
+                "real_reflections": results['real_reflections_count'],
+                "fake_reflections": results['fake_reflections_count'],
+                "score": results['overall_score_reflections'],
+                "threshold": '0'
+            },
+            "Color": {
+                "Overall Color Match Score:": results['color_match_score'],
+                "Detected Colors:": results.get('detected_colors', []),
+                "Threshold": '0'
             }
-
         }
         
     except Exception as e:
