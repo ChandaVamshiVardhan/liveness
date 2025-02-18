@@ -186,7 +186,7 @@ async def detect_glints(file: UploadFile = File(...), color: str = Query(None, a
                 raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
         
         # Get results dictionary from detection function
-        results = detect_glints_and_reflections_and_colour(image, reference_color=reference_color)
+        results = detect_glints_and_reflections_and_color(image, reference_color=reference_color)
         
         return {
             "faces_found": results['faces_found'],
