@@ -114,7 +114,7 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                 "Threshold": "0.5",
                 "Score": f"{confidence_real:.2f}"
             },
-                "Glints": {
+                "Glints Analysis": {
                     "Glints Detected": glint_results['glints_detected'],
                     "Glint Details": glint_results.get('glint_details', []),  
                     "Real Glints": glint_results['real_glints_count'],
@@ -124,7 +124,7 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
 
                     "Threshold": '0'
                 },
-                "Reflections": {
+                "Reflections Analysis": {
                     "Reflection Detected": glint_results['reflection_detected'],
                     "Reflection Details": glint_results.get('reflection_details', []),  
                     "Real Reflections": glint_results['real_reflections_count'],
@@ -132,10 +132,10 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                     "Score": glint_results['overall_score_reflections'],
                     "Threshold": '0'
                 },
-                "Color":{
+                "Flash Analysis":{
                     
-                    "Overall Color Match Score:": glint_results['color_match_score'],
-                    "Detected Colors:": glint_results.get('detected_colors',[]),
+                    "Score": glint_results['color_match_score'],
+                    "Detected Colors": glint_results.get('detected_colors',[]),
                     "Threshold": '0'
                 },
             "Shadow Analysis": shadow_results  # Include the shadow analysis results in the response
@@ -190,7 +190,7 @@ async def detect_glints(file: UploadFile = File(...), color: str = Query(None, a
         
         return {
             "faces_found": results['faces_found'],
-            "Glints": {
+            "Glints Analysis": {
                 "glints_detected": results['glints_detected'],
                 "glint_details": results.get('glint_details', []),  
                 "real_glints": results['real_glints_count'],
@@ -198,7 +198,7 @@ async def detect_glints(file: UploadFile = File(...), color: str = Query(None, a
                 "score": results['overall_score_glints'],
                 "threshold": '0'
             },
-            "Reflections": {
+            "Reflections Analysis": {
                 "reflection_detected": results['reflection_detected'],
                 "reflection_details": results.get('reflection_details', []),  
                 "real_reflections": results['real_reflections_count'],
@@ -206,9 +206,9 @@ async def detect_glints(file: UploadFile = File(...), color: str = Query(None, a
                 "score": results['overall_score_reflections'],
                 "threshold": '0'
             },
-            "Color": {
-                "Overall Color Match Score:": results['color_match_score'],
-                "Detected Colors:": results.get('detected_colors', []),
+            "Flash Analysis": {
+                "Score": results['color_match_score'],
+                "Detected Colors": results.get('detected_colors', []),
                 "Threshold": '0'
             }
         }
