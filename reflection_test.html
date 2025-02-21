@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Reflection & Camera Test</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            transition: background 1s;
+        }
+        video, canvas {
+            display: block;
+            margin: 20px auto;
+        }
+        .controls {
+            margin-top: 2
+            0px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Color Reflection & Camera Test</h1>
+    <video id="video" width="640" height="480" autoplay></video>
+    <canvas id="canvas" width="640" height="480" style="display: none;"></canvas>
+    <div class="controls">
+        <button onclick="captureImage()">Capture Image</button>
+        <button onclick="toggleColorChange()">Toggle Color Change</button>
+    </div>
+    <script>
+        let video = document.getElementById('video');
+        let canvas = document.getElementById('canvas');
+        let ctx = canvas.getContext('2d');
+        let isColorChanging = false;
+
+        // Start webcam
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+            })
+            .catch(err => console.error("Camera access denied:", err));
+
+        // Capture image from webcam and auto-download
+        function captureImage() {
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            let dataUrl = canvas.toDataURL('image/png');
+
+            // Create a download link
+            let link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = 'captured_image.png';  // Auto-download as PNG
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Change background color every second
+        function toggleColorChange() {
+            if (isColorChanging) {
+                clearInterval(colorInterval);
+                document.body.style.background = "white";
+                isColorChanging = false;
+            } else {
+                let colors = ['red', 'green', 'blue', 'yellow', 'purple'];
+                let index = 0;
+                colorInterval = setInterval(() => {
+                    document.body.style.background = colors[index];
+                    index = (index + 1) % colors.length;
+                }, 1000);
+                isColorChanging = true;
+            }
+        }
+    </script>
+</body>
+</html>

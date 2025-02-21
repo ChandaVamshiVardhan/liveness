@@ -1,0 +1,542 @@
+2025-02-04 11:43:53,588 - ERROR - Error in detect_glints: too many values to unpack (expected 3)
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api1.py", line 122, in detect_glints
+    glints_detected, reflection_detected, glint_details = detect_glints_and_reflections(image)
+ValueError: too many values to unpack (expected 3)
+2025-02-10 11:41:16,349 - ERROR - Error in detect_glints: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 126, in detect_glints
+    results = detect_glints_and_reflections(image)
+  File "C:\Users\Admin\Project\pr1\glint_reflection.py", line 318, in detect_glints_and_reflections
+    processed_img[y:y + h, x:y + w] = cv2.addWeighted(
+cv2.error: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+
+2025-02-10 11:45:06,238 - ERROR - Error in detect_glints: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 126, in detect_glints
+    results = detect_glints_and_reflections(image)
+  File "C:\Users\Admin\Project\pr1\glint_reflection.py", line 318, in detect_glints_and_reflections
+    processed_img[y:y + h, x:y + w] = cv2.addWeighted(
+cv2.error: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+
+2025-02-10 11:46:25,361 - ERROR - Error in detect_glints: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 126, in detect_glints
+    results = detect_glints_and_reflections(image)
+  File "C:\Users\Admin\Project\pr1\glint_reflection.py", line 318, in detect_glints_and_reflections
+    processed_img[y:y + h, x:y + w] = cv2.addWeighted(
+cv2.error: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+
+2025-02-10 11:46:41,535 - ERROR - Error in detect_glints: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 126, in detect_glints
+    results = detect_glints_and_reflections(image)
+  File "C:\Users\Admin\Project\pr1\glint_reflection.py", line 318, in detect_glints_and_reflections
+    processed_img[y:y + h, x:y + w] = cv2.addWeighted(
+cv2.error: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+
+2025-02-10 11:51:07,152 - ERROR - Error in detect_glints: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 126, in detect_glints
+    results = detect_glints_and_reflections(image)
+  File "C:\Users\Admin\Project\pr1\glint_reflection.py", line 318, in detect_glints_and_reflections
+    reflection_regions_fake if reflection_area_fake > reflection_area_real else reflection_regions_real, 0.3, 0
+cv2.error: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+
+2025-02-10 11:55:03,022 - ERROR - Error in detect_glints: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 126, in detect_glints
+    results = detect_glints_and_reflections(image)
+  File "C:\Users\Admin\Project\pr1\glint_reflection.py", line 273, in detect_glints_and_reflections
+    processed_img[y:y + h, x:x + w] = cv2.addWeighted(
+cv2.error: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+
+2025-02-10 11:57:17,181 - ERROR - Error in detect_glints: 'overall_score_glints'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 134, in detect_glints
+    "score_glints": results['overall_score_glints'],
+KeyError: 'overall_score_glints'
+2025-02-10 11:58:59,308 - ERROR - Error in detect_glints: 'overall_score_glints'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 134, in detect_glints
+    "score_glints": results['overall_score_glints'],
+KeyError: 'overall_score_glints'
+2025-02-10 11:59:33,826 - ERROR - Error in detect_glints: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 126, in detect_glints
+    results = detect_glints_and_reflections(image)
+  File "C:\Users\Admin\Project\pr1\glint_reflection.py", line 316, in detect_glints_and_reflections
+    processed_img[y:y + h, x:y + w] = cv2.addWeighted(
+cv2.error: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+
+2025-02-10 12:04:38,514 - ERROR - Error in detect_glints: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 125, in detect_glints
+    results = detect_glints_and_reflections(image)
+  File "C:\Users\Admin\Project\pr1\glint_reflection.py", line 316, in detect_glints_and_reflections
+    processed_img[y:y + h, x:y + w] = cv2.addWeighted(
+cv2.error: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+
+2025-02-10 12:10:55,699 - ERROR - Error in detect_glints: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 125, in detect_glints
+    results = detect_glints_and_reflections(image)
+  File "C:\Users\Admin\Project\pr1\glint_reflection.py", line 316, in detect_glints_and_reflections
+    results['overall_score_glints'] = 0.0
+cv2.error: OpenCV(4.11.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\arithm.cpp:665: error: (-209:Sizes of input arguments do not match) The operation is neither 'array op array' (where arrays have the same size and the same number of channels), nor 'array op scalar', nor 'scalar op array' in function 'cv::arithm_op'
+
+2025-02-10 12:33:11,999 - ERROR - Error in detect_glints: 'overall_score_glints'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 134, in detect_glints
+    "score_glints": results['overall_score_glints'],
+KeyError: 'overall_score_glints'
+2025-02-10 12:34:12,481 - ERROR - Error in detect_glints: 'overall_score_glints'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 134, in detect_glints
+    "score_glints": results['score_glints'],
+KeyError: 'overall_score_glints'
+2025-02-10 13:13:32,896 - ERROR - Error in detect_glints: 'score_glints'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 134, in detect_glints
+    "score_glints": results['score_glints'],
+KeyError: 'score_glints'
+2025-02-14 13:17:36,163 - ERROR - Error in detect_spoof: 'list' object has no attribute 'face_region'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 310, in detect_spoof
+    shadow_results = shadow_analysis(image)
+  File "C:\Users\Admin\Project\pr1\shadow_analysis.py", line 286, in shadow_analysis
+    'Face Region': shadow_metrics.face_region,
+AttributeError: 'list' object has no attribute 'face_region'
+2025-02-17 16:31:32,706 - ERROR - Error in detect_spoof: detect_glints_and_reflections() got an unexpected keyword argument 'reflected_color'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 307, in detect_spoof
+    glint_results = detect_glints_and_reflections(image, reflected_color=(255, 255, 255))
+TypeError: detect_glints_and_reflections() got an unexpected keyword argument 'reflected_color'
+2025-02-18 12:17:07,382 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:17:07,454 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:17:07,654 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:17:07,659 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:17:07,841 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:17:07,843 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:17:07,963 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:17:07,963 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:17,148 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:17,149 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:17,252 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:17,252 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:17,350 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:17,350 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:17,492 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:17,497 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:28,932 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:28,933 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:29,042 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:29,042 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:29,155 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:29,155 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:29,298 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:29,298 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:30,559 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:30,559 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:30,792 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:30,798 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:30,923 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:30,923 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:31,116 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:31,116 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:31,566 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:31,566 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:31,699 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:31,708 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:31,852 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:31,858 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:18:32,032 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:18:32,032 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:41:49,540 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:41:49,542 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:41:49,585 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:41:49,585 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:41:49,634 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:41:49,635 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 12:41:49,675 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 12:41:49,676 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 15:32:54,543 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 15:32:54,543 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 15:33:03,122 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 15:33:03,122 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 15:52:06,060 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 15:52:06,060 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 15:52:23,266 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 15:52:23,266 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 15:52:46,918 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 15:52:46,920 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 15:53:36,509 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 15:53:36,509 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 15:54:18,207 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 15:54:18,208 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 15:55:15,673 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 15:55:15,673 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 16:17:01,181 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 16:17:01,196 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 16:17:10,868 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 16:17:10,869 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 16:18:36,242 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 16:18:36,242 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 16:18:55,853 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 16:18:55,855 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 16:19:35,288 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 16:19:35,289 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 16:20:06,403 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 16:20:06,403 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-18 16:22:00,012 - ERROR - Error in detect_spoof: 400: Invalid color format. Use 'R,G,B' format.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 314, in detect_spoof
+    reference_color = tuple(map(int, color.split(',')))
+ValueError: invalid literal for int() with base 10: 'none'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 316, in detect_spoof
+    raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
+fastapi.exceptions.HTTPException: 400: Invalid color format. Use 'R,G,B' format.
+2025-02-18 16:22:06,378 - ERROR - Error in detect_spoof: 400: Invalid color format. Use 'R,G,B' format.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 314, in detect_spoof
+    reference_color = tuple(map(int, color.split(',')))
+ValueError: invalid literal for int() with base 10: 'none'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 316, in detect_spoof
+    raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
+fastapi.exceptions.HTTPException: 400: Invalid color format. Use 'R,G,B' format.
+2025-02-18 16:22:21,478 - ERROR - Error in detect_spoof: 400: Invalid color format. Use 'R,G,B' format.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 314, in detect_spoof
+    reference_color = tuple(map(int, color.split(',')))
+ValueError: invalid literal for int() with base 10: 'none'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 316, in detect_spoof
+    raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
+fastapi.exceptions.HTTPException: 400: Invalid color format. Use 'R,G,B' format.
+2025-02-18 16:24:46,853 - ERROR - Error in detect_spoof: 400: Invalid color format. Use 'R,G,B' format.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 314, in detect_spoof
+    reference_color = tuple(map(int, color.split(',')))
+ValueError: invalid literal for int() with base 10: 'none'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 316, in detect_spoof
+    raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
+fastapi.exceptions.HTTPException: 400: Invalid color format. Use 'R,G,B' format.
+2025-02-18 16:24:49,553 - ERROR - Error in detect_spoof: 400: Invalid color format. Use 'R,G,B' format.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 314, in detect_spoof
+    reference_color = tuple(map(int, color.split(',')))
+ValueError: invalid literal for int() with base 10: 'none'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 316, in detect_spoof
+    raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
+fastapi.exceptions.HTTPException: 400: Invalid color format. Use 'R,G,B' format.
+2025-02-18 16:47:18,084 - ERROR - Invalid file type: text/html
+2025-02-18 16:47:18,089 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:47:18,669 - ERROR - Invalid file type: text/html
+2025-02-18 16:47:18,671 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:47:19,250 - ERROR - Invalid file type: text/html
+2025-02-18 16:47:19,250 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:47:19,813 - ERROR - Invalid file type: text/html
+2025-02-18 16:47:19,817 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:54:30,098 - ERROR - Invalid file type: text/html
+2025-02-18 16:54:30,098 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:54:30,684 - ERROR - Invalid file type: text/html
+2025-02-18 16:54:30,687 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:54:31,254 - ERROR - Invalid file type: text/html
+2025-02-18 16:54:31,258 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:54:31,822 - ERROR - Invalid file type: text/html
+2025-02-18 16:54:31,825 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:58:36,269 - ERROR - Invalid file type: text/html
+2025-02-18 16:58:36,269 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:58:36,857 - ERROR - Invalid file type: text/html
+2025-02-18 16:58:36,858 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:58:37,420 - ERROR - Invalid file type: text/html
+2025-02-18 16:58:37,420 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 16:58:38,011 - ERROR - Invalid file type: text/html
+2025-02-18 16:58:38,011 - ERROR - Error in detect_spoof: 400: File must be an image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 284, in detect_spoof
+    image = await process_image_upload(file)
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 261, in process_image_upload
+    raise HTTPException(status_code=400, detail="File must be an image")
+fastapi.exceptions.HTTPException: 400: File must be an image
+2025-02-18 17:33:20,783 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-18 17:33:20,842 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-20 13:00:43,987 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-20 13:00:44,041 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 300, in detect_spoof
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-20 13:05:06,026 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-20 13:05:06,028 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 302, in LBP
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-20 13:05:35,859 - ERROR - No face detected in the image during LBP feature extraction
+2025-02-20 13:05:35,860 - ERROR - Error in detect_spoof: 400: No face detected in the image
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 302, in LBP
+    raise HTTPException(status_code=400, detail="No face detected in the image")
+fastapi.exceptions.HTTPException: 400: No face detected in the image
+2025-02-21 10:10:45,785 - ERROR - Error in detect_spoof: detect_glints() got an unexpected keyword argument 'reference_color'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 380, in detect_spoof
+    glint_results = detect_glints(image, reference_color=reference_color)
+TypeError: detect_glints() got an unexpected keyword argument 'reference_color'
+2025-02-21 10:10:59,726 - ERROR - Error in detect_glints: detect_glints() got an unexpected keyword argument 'reference_color'
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 467, in detect_glints
+    results = detect_glints(image, reference_color=reference_color)
+TypeError: detect_glints() got an unexpected keyword argument 'reference_color'
+2025-02-21 10:12:31,899 - ERROR - Error in detect_glints: 'coroutine' object is not subscriptable
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 470, in detect_glints
+    "faces_found": results['faces_found'],
+TypeError: 'coroutine' object is not subscriptable
+2025-02-21 10:12:40,279 - ERROR - Error in detect_spoof: 'coroutine' object is not subscriptable
+Traceback (most recent call last):
+  File "C:\Users\Admin\Project\pr1\api_new.py", line 397, in detect_spoof
+    "Glints Detected": glint_results['glints_detected'],
+TypeError: 'coroutine' object is not subscriptable
