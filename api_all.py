@@ -197,9 +197,8 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                     "Threshold": '0.5'
                 },
                 "Flash Analysis":{
-                    
-                    "Score:": color_results['color_match_score'],
-                    "Detected Colors:": color_results.get('detected_colors',[]),
+                    "Score": color_results['color_match_score'],
+                    "Detected Colors": color_results.get('detected_colors',[]),
                     "Threshold": '0.5'
                 },
             "Shadow Analysis": shadow_results  # Include the shadow analysis results in the response
