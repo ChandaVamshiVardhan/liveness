@@ -12,8 +12,16 @@ from shadow_analysis import shadow_analysis
 from glint_reflection_color import detect_reflections_color
 from glint_reflection import detects_glints
 from fastapi.middleware.cors import CORSMiddleware
+import base64
+from fastapi import HTTPException, UploadFile, File, Query
+from typing import Dict, Any
+from io import BytesIO
 
-
+def image_to_base64(image: cv2.Mat) -> str:
+    if image is not None:
+        _, buffer = cv2.imencode('.png', image)
+        return base64.b64encode(buffer).decode('utf-8')
+    return None
 
 
 # Configure logging
@@ -112,7 +120,7 @@ async def LBP(file: UploadFile = File(...), color: str = Query(None, alias="refe
                 "Prediction": "Real" if prediction == 1 else "Fake",
                 "Confidence Real": f"{confidence_real:.2%}",
                 "Confidence Fake": f"{confidence_fake:.2%}",
-                "Threshold": "0.5",
+                "Threshold": "0.6",
                 "Score": f"{confidence_real:.2f}"
             }
         }
@@ -165,7 +173,14 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                 raise HTTPException(status_code=400, detail="Invalid color format. Use 'R,G,B' format.")
         
         glint_results = detects_glints(image)
+
+        real_glints_image_base64 = image_to_base64(glint_results.get('real_glints_img', None))
+        fake_glints_image_base64 = image_to_base64(glint_results.get('fake_glints_img', None))
         color_results = detect_reflections_color(image, reference_color=reference_color)
+        
+        reflection_image_base64 = image_to_base64(color_results.get('reflection_image', None))
+        color_image_base64 = image_to_base64(color_results.get('color_image', None))
+        combined_image_base64 = image_to_base64(color_results.get('combined_image', None))
 
 
         # Step 6: Analyze shadows in the image (shadow analysis)
@@ -177,7 +192,7 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                 "Prediction": "Real" if prediction == 1 else "Fake",
                 "Confidence Real": f"{confidence_real:.2%}",
                 "Confidence Fake": f"{confidence_fake:.2%}",
-                "Threshold": "0.5",
+                "Threshold": "0.6",
                 "Score": f"{confidence_real:.2f}"
             },
                 "Glints Analysis": {
@@ -186,6 +201,8 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                     "Real Glints": glint_results['real_glints_count'],
                     "Fake Glints": glint_results['fake_glints_count'],
                     "Score": glint_results['overall_score_glints'],
+                    "Real Gints Image (Base64)": real_glints_image_base64,  # Include the base64 image here
+                    "Fake Glints Image (Base64)": fake_glints_image_base64,  # Include the base64 image here
                     "Threshold": '0.5'
                 },
                 "Reflections Analysis": {
@@ -194,11 +211,17 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                     "Real Reflections": color_results['real_reflections_count'],
                     "Fake Reflections": color_results['fake_reflections_count'],
                     "Score": color_results['overall_score_reflections'],
+                    "Reflection Image (Base64)": reflection_image_base64,  # Include the base64 image here
+                
+            
+    
                     "Threshold": '0.5'
                 },
                 "Flash Analysis":{
                     
                     "Score:": color_results['color_match_score'],
+                    "Color Image (Base64)": color_image_base64,  # Include the base64 color image here
+                    "Combined Image (Base64)": combined_image_base64,  # Include the base64 combined image here
                     "Detected Colors:": color_results.get('detected_colors',[]),
                     "Threshold": '0.5'
                 },
@@ -225,7 +248,7 @@ async def analyze_shadows(file: UploadFile = File(...)):
             raise HTTPException(status_code=400, detail="No face detected in the image")
             
         return {
-            "shadow_analysis" : results
+            "Shadow Analysis" : results
         }      
         
     except Exception as e:
@@ -253,12 +276,11 @@ async def detect_glints(file: UploadFile = File(...), color: str = Query(None, a
         results = detects_glints(image)
         
         return {
-            "faces_found": results['faces_found'],
-            "Glints": {
-                "Glints_detected": results['glints_detected'],
-                "Glint_details": results.get('glint_details', []),  
-                "Real_glints": results['real_glints_count'],
-                "Fake_glints": results['fake_glints_count'],
+            "Glints Analysis": {
+                "Glints Detected": results['glints_detected'],
+                "Glint Details": results.get('glint_details', []),  
+                "Real Glints": results['real_glints_count'],
+                "Fake Glints": results['fake_glints_count'],
                 "Score": results['overall_score_glints'],
                 "Threshold": '0'
             },
