@@ -223,6 +223,8 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                     "Color Image (Base64)": color_image_base64,  # Include the base64 color image here
                     "Combined Image (Base64)": combined_image_base64,  # Include the base64 combined image here
                     "Detected Colors:": color_results.get('detected_colors',[]),
+                    "Score": color_results['color_match_score'],
+                    "Detected Colors": color_results.get('detected_colors',[]),
                     "Threshold": '0.5'
                 },
             "Shadow Analysis": shadow_results  # Include the shadow analysis results in the response
