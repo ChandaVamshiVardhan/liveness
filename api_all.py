@@ -16,6 +16,7 @@ import base64
 from fastapi import HTTPException, UploadFile, File, Query
 from typing import Dict, Any
 from io import BytesIO
+import config
 
 def image_to_base64(image: cv2.Mat) -> str:
     if image is not None:
@@ -174,13 +175,21 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
         
         glint_results = detects_glints(image)
 
-        real_glints_image_base64 = image_to_base64(glint_results.get('real_glints_img', None))
-        fake_glints_image_base64 = image_to_base64(glint_results.get('fake_glints_img', None))
         color_results = detect_reflections_color(image, reference_color=reference_color)
-        
-        reflection_image_base64 = image_to_base64(color_results.get('reflection_image', None))
-        color_image_base64 = image_to_base64(color_results.get('color_image', None))
-        combined_image_base64 = image_to_base64(color_results.get('combined_image', None))
+
+        if(glint_results is not None):
+            real_glints_image_base64 = image_to_base64(glint_results.get('real_glints_img', None))
+            fake_glints_image_base64 = image_to_base64(glint_results.get('fake_glints_img', None))
+
+            reflection_image_base64 = image_to_base64(color_results.get('reflection_image', None))
+            color_image_base64 = image_to_base64(color_results.get('color_image', None))
+            combined_image_base64 = image_to_base64(color_results.get('combined_image', None))
+        else:
+            real_glints_image_base64 = None
+            fake_glints_image_base64 = None
+            reflection_image_base64 = None
+            color_image_base64 = None
+            combined_image_base64 = None
 
 
         # Step 6: Analyze shadows in the image (shadow analysis)
@@ -218,11 +227,9 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                     "Threshold": '0.5'
                 },
                 "Flash Analysis":{
-                    
-                    "Score:": color_results['color_match_score'],
                     "Color Image (Base64)": color_image_base64,  # Include the base64 color image here
                     "Combined Image (Base64)": combined_image_base64,  # Include the base64 combined image here
-                    "Detected Colors:": color_results.get('detected_colors',[]),
+                    "Detected Colors": color_results.get('detected_colors',[]),
                     "Score": color_results['color_match_score'],
                     "Detected Colors": color_results.get('detected_colors',[]),
                     "Threshold": '0.5'
@@ -295,7 +302,7 @@ async def detect_glints(file: UploadFile = File(...), color: str = Query(None, a
             #     "threshold": '0'
             # },
             # "Color": {
-            #     "Overall Color Match Score:": results['color_match_score'],
+            #     "Overall Color Match Score": results['color_match_score'],
             #     "Detected Colors:": results.get('detected_colors', []),
             #     "Threshold": '0'
             # }
