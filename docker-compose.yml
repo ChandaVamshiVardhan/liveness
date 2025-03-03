@@ -3,3 +3,5 @@ services:
     image: biometrics.credissuer.com/biochq/face-liveness-service:0.0.1-SNAPSHOT
     ports:
       - "8000:8000"
+    environment:
+      - SEND_DEBUG_IMAGES=False
