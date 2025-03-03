@@ -4,4 +4,4 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - SEND_DEBUG_IMAGES=False
+      - SEND_DEBUG_IMAGES=true

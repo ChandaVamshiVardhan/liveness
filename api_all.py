@@ -177,7 +177,7 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
 
         color_results = detect_reflections_color(image, reference_color=reference_color)
 
-        if(glint_results is not None):
+        if(config.send_debug_images is not None):
             real_glints_image_base64 = image_to_base64(glint_results.get('real_glints_img', None))
             fake_glints_image_base64 = image_to_base64(glint_results.get('fake_glints_img', None))
 
