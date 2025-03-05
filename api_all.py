@@ -20,7 +20,7 @@ import config
 
 def image_to_base64(image: cv2.Mat) -> str:
     if image is not None:
-        _, buffer = cv2.imencode('.png', image)
+        _, buffer = cv2.imencode('.jpg', image)
         return base64.b64encode(buffer).decode('utf-8')
     return None
 
