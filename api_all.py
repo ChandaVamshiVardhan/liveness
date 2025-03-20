@@ -121,7 +121,7 @@ async def LBP(file: UploadFile = File(...), color: str = Query(None, alias="refe
                 "Prediction": "Real" if prediction == 1 else "Fake",
                 "Confidence Real": f"{confidence_real:.2%}",
                 "Confidence Fake": f"{confidence_fake:.2%}",
-                "Threshold": "0.6",
+                "Threshold": "0.5",
                 "Score": f"{confidence_real:.2f}"
             }
         }
@@ -201,7 +201,7 @@ async def detect_spoof(file: UploadFile = File(...), color: str = Query(None, al
                 "Prediction": "Real" if prediction == 1 else "Fake",
                 "Confidence Real": f"{confidence_real:.2%}",
                 "Confidence Fake": f"{confidence_fake:.2%}",
-                "Threshold": "0.6",
+                "Threshold": "0.5",
                 "Score": f"{confidence_real:.2f}"
             },
                 "Glints Analysis": {

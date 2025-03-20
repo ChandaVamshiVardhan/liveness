@@ -1,25 +1,52 @@
-
 import cv2
 import numpy as np
+import mediapipe as mp
 from skimage.feature import local_binary_pattern
 import joblib
 import os
 
-# Function to detect faces from an image
+# Initialize MediaPipe Face Detection
+mp_face_detection = mp.solutions.face_detection
+
 def detect_face(image):
     """
-    Detect faces in an image and return the face ROI and grayscale image.
-    """
-    # Check if the image is already grayscale (1 channel)
-    if len(image.shape) == 2:  # Grayscale image (1 channel)
-        gray = image
-    else:  # Color image (3 channels)
-        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    Detect faces in an image using MediaPipe and return the face ROI and grayscale image.
     
-    face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
-    faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(40, 40))
-    return faces, gray
+    Parameters:
+    - image: Input image (BGR or grayscale).
+    
+    Returns:
+    - faces: List of detected face bounding boxes [(x, y, w, h)].
+    - gray: Grayscale version of the image.
+    """
 
+    # Check if the image is already grayscale
+    if len(image.shape) == 2:  # Image has only 1 channel (grayscale)
+        gray = image
+        rgb_image = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)  # Convert to RGB for MediaPipe
+    else:
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)  # Convert to grayscale
+        rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)  # Convert to RGB for MediaPipe
+
+    # Initialize MediaPipe Face Detection
+    with mp_face_detection.FaceDetection(min_detection_confidence=0.5) as face_detection:
+        results = face_detection.process(rgb_image)
+
+    faces = []
+    height, width = gray.shape[:2]  # Get image dimensions
+
+    if results.detections:
+        for detection in results.detections:
+            bboxC = detection.location_data.relative_bounding_box
+            x, y, w, h = (
+                int(bboxC.xmin * width),
+                int(bboxC.ymin * height),
+                int(bboxC.width * width),
+                int(bboxC.height * height),
+            )
+            faces.append((x, y, w, h))
+
+    return faces, gray  # Return detected faces and grayscale image
 
 # Function to divide an ROI into 7x7 cells and compute LBP features
 def extract_lbp_features_from_cells(image, image_name, grid_size=(7, 7), radius=3, skipped_counter=None):
@@ -89,7 +116,7 @@ def extract_lbp_features_from_cells(image, image_name, grid_size=(7, 7), radius=
     return np.concatenate(lbp_histograms)
 
 # Function to save a model
-def save_model(model, filename="lbp_model.pkl"):
+def save_model(model, filename="lbp_model_sgd_images_harr.pkl"):
     """
     Save the trained model to a file using joblib.
     """
@@ -97,7 +124,7 @@ def save_model(model, filename="lbp_model.pkl"):
     print(f"Model saved to {filename}")
 
 # Function to load a model
-def load_model(filename="lbp_model.pkl"):
+def load_model(filename="lbp_model_mp_Data.pkl"):
     """
     Load a model from a file using joblib.
     """

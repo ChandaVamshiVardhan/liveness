@@ -225,8 +225,10 @@ def detect_reflections_color(img, reference_color=None):
                 
                 if reflection_area > 100:
                     results['fake_reflections_count'] += 1
+                    results['reflection_detected'] += 1
                 else:
                     results['real_reflections_count'] += 1
+                    results['reflection_detected'] += 1
 
                 # Add reflections to the reflection image
                 if reflection_area > 100:

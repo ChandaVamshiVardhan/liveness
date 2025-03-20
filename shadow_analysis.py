@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+import mediapipe as mp
 
 def calculate_realness_score(shadow_ratio):
     """
@@ -42,13 +43,17 @@ def shadow_analysis(img):
 
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
-    # Load face detector
-    face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
+    # Initialize MediaPipe Face Detection
+    mp_face_detection = mp.solutions.face_detection
+    face_detection = mp_face_detection.FaceDetection(min_detection_confidence=0.2)
 
-    # Detect faces in the image
-    faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(40, 40))
+    # Convert the image to RGB (required for MediaPipe)
+    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
-    if len(faces) == 0:
+    # Perform face detection
+    results = face_detection.process(img_rgb)
+
+    if not results.detections:
         print("No face detected in image.")
         return None
 
@@ -56,7 +61,13 @@ def shadow_analysis(img):
     shadow_metrics = []
     overall_score = 0.0
 
-    for (x, y, w, h) in faces:
+    # Iterate through detected faces
+    for detection in results.detections:
+        # Get the bounding box of each face
+        bboxC = detection.location_data.relative_bounding_box
+        ih, iw, _ = img.shape
+        x, y, w, h = int(bboxC.xmin * iw), int(bboxC.ymin * ih), int(bboxC.width * iw), int(bboxC.height * ih)
+
         # Extract the face ROI (Region of Interest)
         face_roi = gray[y:y+h, x:x+w]
 
@@ -80,16 +91,10 @@ def shadow_analysis(img):
         overall_score += realness_score
 
     # Calculate the overall realness score (average realness score of all faces)
-    overall_score /= len(faces)
+    overall_score /= len(results.detections)
 
     return {
         'Shadow Ratio' : float(shadow_ratio * 100),
         'Score': overall_score,  # This is the final realness score (0 to 1)
         'Threshold' : '0.5'
-        # 'Thresholds': {
-        #     '0-6%': 'Real (score 1)',
-        #     '6-35%': 'Gradual (score decreases)',
-        #     '35-80%': 'Real (score gradually decreases)',
-        #     '80%+': 'Fake (score gradually decreases)'
-        # }
     }
