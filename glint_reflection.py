@@ -207,25 +207,25 @@ def detects_glints(img):
 
                 results['glints_detected'] += 1
 
-        # Detect larger glints outside the eye region
-        _, larger_thresh = cv2.threshold(face_roi, 200, 255, cv2.THRESH_BINARY)
-        larger_thresh = cv2.medianBlur(larger_thresh, 5)
-        larger_contours, _ = cv2.findContours(larger_thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        # # Detect larger glints outside the eye region
+        # _, larger_thresh = cv2.threshold(face_roi, 200, 255, cv2.THRESH_BINARY)
+        # larger_thresh = cv2.medianBlur(larger_thresh, 5)
+        # larger_contours, _ = cv2.findContours(larger_thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 
-        for contour in larger_contours:
-            contour_area = cv2.contourArea(contour)
-            if contour_area > 40:  # Large glints outside eyes (fake)
-                (cx, cy), radius = cv2.minEnclosingCircle(contour)
-                center = (int(cx + x), int(cy + y))
-                cv2.circle(fake_glints_frame, center, int(radius), (0, 0, 255), 2)  # Red for fake
-                results['fake_glints_count'] += 1  # Count fake glints
-                results['glint_details'].append({
-                    'type': 'fake',
-                    'position': (center[0], center[1]),
-                    'radius': radius,
-                    'contour_area': contour_area
-                })
-                results['glints_detected'] += 1
+        # for contour in larger_contours:
+        #     contour_area = cv2.contourArea(contour)
+        #     if contour_area > 40:  # Large glints outside eyes (fake)
+        #         (cx, cy), radius = cv2.minEnclosingCircle(contour)
+        #         center = (int(cx + x), int(cy + y))
+        #         cv2.circle(fake_glints_frame, center, int(radius), (0, 0, 255), 2)  # Red for fake
+        #         results['fake_glints_count'] += 1  # Count fake glints
+        #         results['glint_details'].append({
+        #             'type': 'fake',
+        #             'position': (center[0], center[1]),
+        #             'radius': radius,
+        #             'contour_area': contour_area
+        #         })
+        #         results['glints_detected'] += 1
 
     # Store the individual frames for real and fake glints
     results['real_glints_img'] = glints_highlighted_frame
