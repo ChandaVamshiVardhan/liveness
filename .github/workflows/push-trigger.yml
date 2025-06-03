@@ -3,8 +3,7 @@ name: Build and Push Docker Image to E2E Registry
 on:
   push:
     branches:
-      - 1716-add-a-workflow-file-for-docker-build
-      - docker-workflow-test
+            - docker-workflow-test
     
     
 
