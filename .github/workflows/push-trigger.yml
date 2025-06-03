@@ -8,8 +8,7 @@ on:
 
 env:
   CONTAINER_REGISTRY_E2E_USERNAME: e2ecredissuer-52392+credissuer
-  password: ${{ secrets.CONTAINER_REGISTRY_E2E_TOKEN_VALUE }}
-
+  
 jobs:
   build-and-push:
     if: github.event.pusher.name != ''
