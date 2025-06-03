@@ -10,6 +10,7 @@ env:
   HARBOR_PROJECT_NAME: biochq
   IMAGE_NAME: face-liveness-service
   IMAGE_TAG: 0.0.1-SNAPSHOT_demo1
+  HARBOR_USERNAME: arpithajk
 
 jobs:
   build-and-push:
@@ -26,7 +27,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: ${{ env.HARBOR_REGISTRY_URL }}
-          username: ${{ secrets.HARBOR_USERNAME }}
+          username: ${{ env.HARBOR_USERNAME }}
           password: ${{ secrets.HARBOR_PASSWORD }}
 
       - name: Build and Push Image to Harbor
