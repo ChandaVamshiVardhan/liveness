@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - 1716-add-a-workflow-file-for-docker-build
-      - docker-workflow-test
+    
 
 env:
   CONTAINER_REGISTRY_E2E_USERNAME: e2ecredissuer-52392+credissuer
