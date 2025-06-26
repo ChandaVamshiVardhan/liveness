@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import base64
 from fastapi import HTTPException, UploadFile, File, Query
 
-from glint_detection_movement import detect_glints_movement
+# from glint_detection_movement import detect_glints_movement
 from typing import Dict, Any
 from io import BytesIO
 import config
@@ -267,26 +267,26 @@ async def analyze_shadows(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.post("/detect-glints-movements/",
-          response_model=Dict[str, Any],
-    summary="Detect glints and reflections in a single image",
-    description="Upload an image to detect glints and specular reflections in the face region"
-)
-async def detect_glints_movements(file: UploadFile = File(...), send_debug_images: bool = Query(False, description="Send debug images in the response")):
-    image = await process_image_upload(file)
+# @app.post("/detect-glints-movements/",
+#           response_model=Dict[str, Any],
+#     summary="Detect glints and reflections in a single image",
+#     description="Upload an image to detect glints and specular reflections in the face region"
+# )
+# async def detect_glints_movements(file: UploadFile = File(...), send_debug_images: bool = Query(False, description="Send debug images in the response")):
+#     image = await process_image_upload(file)
    
     
-    results = detect_glints_movement(image)
+#     results = detect_glints_movement(image)
     
-    response = {
-        "glints_detected": results['glints_detected'],
-        "real_glints_count": results['real_glints_count'],
-        "fake_glints_count": results['fake_glints_count'],
-        "decision": results['decision'],
-        "liveness_score": results['liveness_score'],
-        "faces_found": results['faces_found'],
-        "combined_image": image_to_base64(results['combined_glints_img']) if send_debug_images else None
-    }
+#     response = {
+#         "glints_detected": results['glints_detected'],
+#         "real_glints_count": results['real_glints_count'],
+#         "fake_glints_count": results['fake_glints_count'],
+#         "decision": results['decision'],
+#         "liveness_score": results['liveness_score'],
+#         "faces_found": results['faces_found'],
+#         "combined_image": image_to_base64(results['combined_glints_img']) if send_debug_images else None
+#     }
 
     return response    
 @app.post("/detect-glints/",
