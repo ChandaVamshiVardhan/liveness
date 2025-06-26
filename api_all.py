@@ -288,7 +288,7 @@ async def analyze_shadows(file: UploadFile = File(...)):
 #         "combined_image": image_to_base64(results['combined_glints_img']) if send_debug_images else None
 #     }
 
-    return response    
+    # return response    
 @app.post("/detect-glints/",
     response_model=Dict[str, object],
     summary="Detect glints and reflections",
