@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - docker-workflow-test
-      - main
 
 env:
   HARBOR_REGISTRY_URL: biometrics.credissuer.com
