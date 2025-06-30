@@ -3,7 +3,6 @@ name: Build and Push to Harbor
 on:
   push:
     branches:
-      - docker-workflow-test
       - develop
 
 env:
