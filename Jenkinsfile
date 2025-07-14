@@ -4,7 +4,7 @@ pipeline {
     environment {
         HARBOR_REGISTRY_URL = 'biometrics.credissuer.com'
         HARBOR_PROJECT_NAME = 'biochq'
-        IMAGE_NAME = 'ooru-face-liveness-service'
+        IMAGE_NAME = 'face-liveness-service'
         IMAGE_TAG = '1.0.0-sprint1'
         HARBOR_USERNAME = 'arpithajk'
         HARBOR_PASSWORD = 'Arpitha@123'  // Direct password (Not secure)
