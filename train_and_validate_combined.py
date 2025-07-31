@@ -152,7 +152,22 @@ import logging
 import shutil
 import csv
 from datetime import datetime
-from sklearn.svm import SVC
+
+# Try to use GPU-accelerated SVM
+USE_GPU = False
+try:
+    from numba import cuda
+    if cuda.is_available():
+        from cuml.svm import SVC  # GPU
+        USE_GPU = True
+        print("[INFO] ✅ Using GPU-accelerated cuML SVM")
+    else:
+        from sklearn.svm import SVC
+        print("[INFO] ⚠️ CUDA not available, using CPU SVM")
+except Exception as e:
+    from sklearn.svm import SVC
+    print("[INFO] ⚠️ cuML not available, falling back to CPU SVM")
+
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import accuracy_score, classification_report
 from lbp_ssim_module_b import (
