@@ -151,6 +151,8 @@ import pandas as pd
 import logging
 import shutil
 import csv
+import time
+from tqdm import tqdm
 from datetime import datetime
 
 # Try to use GPU-accelerated SVM
@@ -331,8 +333,9 @@ def load_data(df, folds, output_dirs, is_val=False, fold_num=None):
 
     # Keep track of skipped images
     skipped_pairs = set()
-    
-    for _, row in df[df["fold"].isin(folds)].iterrows():
+
+    fold_data = df[df["fold"].isin(folds)]
+    for _, row in tqdm(fold_data.iterrows(), total=len(fold_data), desc=f"Loading fold {folds}"):
         label = row["label"]
         filename = row["filename"]
         
@@ -404,17 +407,17 @@ def save_predictions(y_true, y_pred, y_prob, filenames, fold):
         "predicted_label": y_pred,
         "probability_real": y_prob
     })
-    df.to_csv(f"3predictions_fold_l{fold}.csv", index=False)
-    print(f"[INFO] Saved 3predictions_fold_l{fold}.csv")
+    df.to_csv(f"predictions_fold_{fold}.csv", index=False)
+    print(f"[INFO] Saved predictions_fold_{fold}.csv")
 
 # ================================
 # Save classification report
 # ================================
 def save_report(report_dict, fold):
-    report_path = f"3classification_report_fold_l{fold}.txt"
+    report_path = f"classification_report_fold_{fold}.txt"
     with open(report_path, "w") as f:
         f.write(report_dict)
-    print(f"[INFO] Saved 3classification_report_fold_l{fold}.txt")
+    print(f"[INFO] Saved classification_report_fold_{fold}.txt")
 
 # ================================
 # Save extracted features
@@ -426,8 +429,8 @@ def save_features(features_info, fold):
         row.update({f"f_{i}": v for i, v in enumerate(info["feature_vector"])})
         rows.append(row)
     df = pd.DataFrame(rows)
-    df.to_csv(f"3features_fold_l{fold}.csv", index=False)
-    print(f"[INFO] Saved 3features_fold_l{fold}.csv")
+    df.to_csv(f"features_fold_{fold}.csv", index=False)
+    print(f"[INFO] Saved features_fold_{fold}.csv")
 
 # ================================
 # Main pipeline
@@ -448,6 +451,9 @@ def main():
 
         model = SVC(kernel="linear", probability=True)
         model.fit(X_train, y_train)
+        elapsed = time.time() - start_time
+        print(f"[INFO] Fold {fold}: Training completed in {elapsed:.2f} seconds")
+        logging.info(f"Fold {fold}: Training completed in {elapsed:.2f} seconds")
         preds = model.predict(X_val)
         probs = model.predict_proba(X_val)[:, 1]
         acc = accuracy_score(y_val, preds)
@@ -463,8 +469,8 @@ def main():
         if FEATURE_SAVE:
             save_features(val_features_info, fold)
 
-        save_model(model, f"3lbp_model_fold_l{fold}.pkl")
-        print(f"[INFO] Saved model to 3lbp_model_fold_l{fold}.pkl")
+        save_model(model, f"lbp_gpu_model_fold_{fold}.pkl")
+        print(f"[INFO] Saved model to lbp_gpu_model_fold_{fold}.pkl")
         logging.info(f"Completed fold {fold}")
 
 if __name__ == "__main__":
