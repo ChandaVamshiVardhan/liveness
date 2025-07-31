@@ -450,6 +450,7 @@ def main():
         X_val, y_val, val_features_info = load_data(df, val_folds, output_dirs, is_val=True, fold_num=fold)
 
         model = SVC(kernel="linear", probability=True)
+        start_time = time.time()
         model.fit(X_train, y_train)
         elapsed = time.time() - start_time
         print(f"[INFO] Fold {fold}: Training completed in {elapsed:.2f} seconds")
