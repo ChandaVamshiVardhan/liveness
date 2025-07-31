@@ -188,7 +188,7 @@ logging.basicConfig(
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
-DATA_ROOT = "Data/a"
+DATA_ROOT = "All_Data_3"
 BBOX_DIR = "texture_analysis/bboxes"
 CROP_DIR = "texture_analysis/crops"
 LANDMARK_DIR = "texture_analysis/landmarks"
