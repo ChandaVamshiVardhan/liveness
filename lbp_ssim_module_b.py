@@ -8,6 +8,14 @@ from skimage.feature import local_binary_pattern
 from skimage.metrics import structural_similarity as ssim
 import mediapipe as mp
 
+# Optional GPU acceleration
+USE_GPU = False
+try:
+    import cupy as cp
+    USE_GPU = True
+    print("[INFO] ✅ CuPy GPU arrays enabled for processing")
+except ImportError:
+    print("[INFO] ⚠️ CuPy not available, using CPU numpy arrays")
 
 # Setup logging
 logging.basicConfig(
@@ -165,14 +173,22 @@ def detect_face_and_align(image, image_name, label, output_dirs):
 def extract_lbp_features(image, radius=3, grid_size=(7, 7)):
     try:
         h, w = image.shape
-        cell_h, cell_w = h // grid_size[0], w // grid_size[1]
+        cell_h, cell_w = max(1, h // grid_size[0]), max(1, w // grid_size[1])
         features = []
+
+        # GPU-accelerated block
+        img_arr = cp.asarray(image) if USE_GPU else image
+
         for i in range(grid_size[0]):
             for j in range(grid_size[1]):
                 y0, y1 = i * cell_h, (i + 1) * cell_h
                 x0, x1 = j * cell_w, (j + 1) * cell_w
-                cell = image[y0:y1, x0:x1]
-                lbp = local_binary_pattern(cell, 8 * radius, radius, method='uniform')
+                cell = img_arr[y0:y1, x0:x1]
+                if USE_GPU:
+                    cell_np = cp.asnumpy(cell)
+                else:
+                    cell_np = cell
+                lbp = local_binary_pattern(cell_np, 8 * radius, radius, method='uniform')
                 hist, _ = np.histogram(lbp.ravel(), bins=np.arange(0, 8 * radius + 3), range=(0, 8 * radius + 2))
                 hist = hist.astype('float') / (hist.sum() + 1e-6)
                 features.append(hist)
