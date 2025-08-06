@@ -153,6 +153,10 @@ import csv
 import time
 from tqdm import tqdm
 from datetime import datetime
+import gc
+from joblib import Parallel, delayed
+from sklearn.model_selection import StratifiedKFold
+from sklearn.metrics import accuracy_score, classification_report
 
 # ================================
 # Try to use GPU-accelerated SVM
@@ -161,18 +165,22 @@ USE_GPU = False
 try:
     from numba import cuda
     if cuda.is_available():
-        from cuml.svm import LinearSVC, SVC  # GPU
+        from cuml.svm import LinearSVC, SVC
+        import cudf
         USE_GPU = True
-        print("[INFO] ✅ CUDA GPU detected, cuML SVM available")
+        print("[INFO] ? CUDA GPU detected, cuML SVM available")
     else:
         from sklearn.svm import SVC
-        print("[INFO] ⚠️ CUDA not available, using CPU SVM")
-except Exception as e:
+        print("[INFO] ?? CUDA not available, using CPU SVM")
+except Exception:
     from sklearn.svm import SVC
-    print("[INFO] ⚠️ cuML not available, falling back to CPU SVM")
+    print("[INFO] ?? cuML not available, falling back to CPU SVM")
 
-from sklearn.model_selection import StratifiedKFold
-from sklearn.metrics import accuracy_score, classification_report
+try:
+    import cudf
+except ImportError:
+    cudf = None
+
 from lbp_ssim_module_b import (
     detect_face_and_align,
     extract_lbp_features,
@@ -181,7 +189,7 @@ from lbp_ssim_module_b import (
 )
 
 # ================================
-# Setup logging
+# Setup
 # ================================
 logging.basicConfig(
     filename='processing.log',
@@ -201,7 +209,8 @@ SKIPPED_CSV = "skipped_images.csv"
 
 os.makedirs(SKIPPED_DIR, exist_ok=True)
 
-N_FOLDS = 5
+N_FOLDS = 25
+N_JOBS = max(1, os.cpu_count() - 1)  # Use all CPU cores minus 1
 DIFF_SAVE = True
 FEATURE_SAVE = True
 PREDICTION_SAVE = True
@@ -218,6 +227,7 @@ def log_and_skip(image_path, error_message, is_pair=False):
             with open(SKIPPED_CSV, 'w', newline='') as f:
                 writer = csv.writer(f)
                 writer.writerow(['timestamp', 'filename', 'folder', 'error', 'pair_status'])
+
         if not is_pair:
             image_path_normalized = image_path.replace("\\", "/")
             current_folder = "real" if "/real/" in image_path_normalized else "fake"
@@ -233,7 +243,6 @@ def log_and_skip(image_path, error_message, is_pair=False):
                         break
             original_save_name = f"{current_folder}_{filename}"
             pair_save_name = f"{pair_folder}_{filename}"
-            os.makedirs(SKIPPED_DIR, exist_ok=True)
             shutil.copy2(image_path, os.path.join(SKIPPED_DIR, original_save_name))
             if os.path.exists(pair_path):
                 shutil.copy2(pair_path, os.path.join(SKIPPED_DIR, pair_save_name))
@@ -275,75 +284,124 @@ def generate_folds():
     return df
 
 # ================================
-# Load data
+# Process single image
 # ================================
-def load_data(df, folds, output_dirs, is_val=False, fold_num=None):
-    X, y, features_info = [], [], []
-    real_crop_dir = os.path.join(CROP_MEDIAPIPE_DIR, "real")
-    fake_crop_dir = os.path.join(CROP_MEDIAPIPE_DIR, "fake")
-    os.makedirs(DIFF_DIR, exist_ok=True)
-    skipped_pairs = set()
-    fold_data = df[df["fold"].isin(folds)]
-    for _, row in tqdm(fold_data.iterrows(), total=len(fold_data), desc=f"Loading fold {folds}"):
+def process_image(row, output_dirs, is_val=False, fold_num=None):
+    try:
         label = row["label"]
         filename = row["filename"]
-        if filename in skipped_pairs:
-            continue
         path = os.path.join(DATA_ROOT, row["full_path"])
+        image = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+        if image is None:
+            log_and_skip(path, "Image could not be read or is None.")
+            return None
+
+        aligned, aux_features = detect_face_and_align(image, filename, label, output_dirs)
+        if aligned is None:
+            log_and_skip(path, "Face detection/alignment failed.")
+            return None
+
+        aligned_gray = cv2.cvtColor(aligned, cv2.COLOR_BGR2GRAY) if len(aligned.shape) == 3 else aligned
+        lbp_main = extract_lbp_features(aligned_gray)
+
+        real_crop_dir = os.path.join(CROP_MEDIAPIPE_DIR, "real")
+        fake_crop_dir = os.path.join(CROP_MEDIAPIPE_DIR, "fake")
         try:
-            image = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
-            if image is None:
-                pair_filename = log_and_skip(path, "Image could not be read or is None.")
-                if pair_filename:
-                    skipped_pairs.add(pair_filename)
-                continue
-            aligned, aux_features = detect_face_and_align(image, filename, label, output_dirs)
-            if aligned is None:
-                pair_filename = log_and_skip(path, "Face detection/alignment failed.")
-                if pair_filename:
-                    skipped_pairs.add(pair_filename)
-                continue
-            if len(aligned.shape) == 3:
-                aligned_gray = cv2.cvtColor(aligned, cv2.COLOR_BGR2GRAY)
-            else:
-                aligned_gray = aligned
-            lbp_main = extract_lbp_features(aligned_gray)
-            try:
-                real_crop = cv2.imread(os.path.join(real_crop_dir, row["filename"]), cv2.IMREAD_GRAYSCALE)
-                fake_crop = cv2.imread(os.path.join(fake_crop_dir, row["filename"]), cv2.IMREAD_GRAYSCALE)
-                ssim_img = compute_ssim_diff(real_crop, fake_crop)
-                if DIFF_SAVE and is_val:
-                    cv2.imwrite(os.path.join(DIFF_DIR, f"fold{fold_num}_{row['filename']}"), ssim_img)
-                lbp_ssim = extract_lbp_features(ssim_img)
-            except Exception as e:
-                logging.warning(f"SSIM diff failed for {row['filename']}: {e}")
-                lbp_ssim = np.zeros_like(lbp_main)
-            combined = np.concatenate([lbp_main, lbp_ssim, aux_features])
-            X.append(combined)
-            y.append(1 if label == "real" else 0)
-            features_info.append({"filename": row["filename"], "true_label": label, "feature_vector": combined})
-        except Exception as e:
-            log_and_skip(path, str(e))
-            continue
+            real_crop = cv2.imread(os.path.join(real_crop_dir, filename), cv2.IMREAD_GRAYSCALE)
+            fake_crop = cv2.imread(os.path.join(fake_crop_dir, filename), cv2.IMREAD_GRAYSCALE)
+            ssim_img = compute_ssim_diff(real_crop, fake_crop)
+            if DIFF_SAVE and is_val:
+                cv2.imwrite(os.path.join(DIFF_DIR, f"fold{fold_num}_{filename}"), ssim_img)
+            lbp_ssim = extract_lbp_features(ssim_img)
+        except Exception:
+            lbp_ssim = np.zeros_like(lbp_main)
+
+        combined = np.concatenate([lbp_main, lbp_ssim, aux_features])
+        return combined, 1 if label == "real" else 0, {"filename": filename, "true_label": label, "feature_vector": combined}
+    except Exception as e:
+        log_and_skip(row["full_path"], str(e))
+        return None
+
+# ================================
+# Load data with parallelization
+# ================================
+def load_data(df, folds, output_dirs, is_val=False, fold_num=None):
+    results = Parallel(n_jobs=N_JOBS)(
+        delayed(process_image)(row, output_dirs, is_val, fold_num)
+        for _, row in df[df["fold"].isin(folds)].iterrows()
+    )
+    X, y, features_info = [], [], []
+    for res in results:
+        if res:
+            X.append(res[0])
+            y.append(res[1])
+            features_info.append(res[2])
     return X, y, features_info
 
 # ================================
-# Save functions
+# Save helpers
 # ================================
-def save_predictions(y_true, y_pred, y_prob, filenames, fold):
-    pd.DataFrame({"filename": filenames, "true_label": y_true, "predicted_label": y_pred, "probability_real": y_prob}).to_csv(f"predictions_fold_{fold}.csv", index=False)
+def save_predictions(y_true, y_pred, y_score, filenames, fold):
+    real_image_paths = []
+    fake_image_paths = []
 
-def save_report(report_dict, fold):
-    with open(f"classification_report_fold_{fold}.txt", "w") as f:
-        f.write(report_dict)
+    for fname in filenames:
+        # Construct paths
+        real_path = os.path.abspath(os.path.join(DATA_ROOT, "real", fname))
+        fake_path = os.path.abspath(os.path.join(DATA_ROOT, "fake", fname))
 
+        # Fallback if file extension differs
+        if not os.path.exists(real_path):
+            base = os.path.splitext(fname)[0]
+            for ext in [".jpg", ".png", ".jpeg"]:
+                test_path = os.path.abspath(os.path.join(DATA_ROOT, "real", base+ext))
+                if os.path.exists(test_path):
+                    real_path = test_path
+                    break
+
+        if not os.path.exists(fake_path):
+            base = os.path.splitext(fname)[0]
+            for ext in [".jpg", ".png", ".jpeg"]:
+                test_path = os.path.abspath(os.path.join(DATA_ROOT, "fake", base+ext))
+                if os.path.exists(test_path):
+                    fake_path = test_path
+                    break
+
+        # Convert to clickable file URI if exists, else keep NA
+        real_image_paths.append(f'=HYPERLINK("file:///{real_path}")' if os.path.exists(real_path) else "NA")
+
+        fake_image_paths.append(f'=HYPERLINK("file:///{fake_path}")' if os.path.exists(fake_path) else "NA")
+
+    # Save CSV
+    pd.DataFrame({
+        "filename": filenames,
+        "true_label": y_true,
+        "predicted_label": y_pred,
+        "decision_score": y_score,
+        "real_image": real_image_paths,
+        "fake_image": fake_image_paths
+    }).to_csv(f"predictions_new_fold_{fold}.csv", index=False)
 def save_features(features_info, fold):
     rows = []
     for info in features_info:
         row = {"filename": info["filename"], "true_label": info["true_label"]}
         row.update({f"f_{i}": v for i, v in enumerate(info["feature_vector"])})
         rows.append(row)
-    pd.DataFrame(rows).to_csv(f"features_fold_{fold}.csv", index=False)
+    pd.DataFrame(rows).to_csv(f"features_fold_new_{fold}.csv", index=False)
+
+def get_scores(model, X):
+    """
+    Returns decision scores if available,
+    otherwise uses probabilities or predictions.
+    Works for both CPU and GPU models.
+    """
+    if hasattr(model, "decision_function"):
+        return model.decision_function(X)
+    elif hasattr(model, "predict_proba"):
+        return model.predict_proba(X)[:, 1]
+    else:
+        return model.predict(X)
+
 
 # ================================
 # Main pipeline
@@ -351,47 +409,92 @@ def save_features(features_info, fold):
 def main():
     df = generate_folds()
     output_dirs = (BBOX_MEDIAPIPE_DIR, CROP_MEDIAPIPE_DIR, LANDMARK_DIR)
+
     for fold in range(N_FOLDS):
-        val_folds = [fold]
-        train_folds = [f for f in range(N_FOLDS) if f != fold]
-        print(f"\n[INFO] Fold {fold}: Training on {train_folds}, Validating on {val_folds}")
+        # Resume: skip already processed folds
+        if os.path.exists(f"lbp_gpu_model_new_fold_{fold}.pkl"):
+            print(f"[INFO] Fold {fold} already processed. Skipping.")
+            continue
+
+        print(f"\n[INFO] Fold {fold}: Training on all but fold {fold}, validating on fold {fold}")
         logging.info(f"Starting fold {fold}")
-        X_train, y_train, _ = load_data(df, train_folds, output_dirs)
-        X_val, y_val, val_features_info = load_data(df, val_folds, output_dirs, is_val=True, fold_num=fold)
-        # Convert to arrays
-        X_train, y_train = np.array(X_train), np.array(y_train)
-        X_val, y_val = np.array(X_val), np.array(y_val)
+        X_train, y_train, _ = load_data(df, [f for f in range(N_FOLDS) if f != fold], output_dirs)
+        X_val, y_val, val_features_info = load_data(df, [fold], output_dirs, is_val=True, fold_num=fold)
+
         # Choose model
         if USE_GPU:
             try:
                 model = LinearSVC()
-                print("[INFO] Using cuML LinearSVC (GPU - fast solver)")
+                print("[INFO] Using cuML LinearSVC (GPU)")
             except Exception:
-                model = SVC(kernel="linear", probability=True)
-                print("[INFO] Using cuML SVC (GPU)")
+                model = SVC(kernel="linear")
+                print("[INFO] Using cuML SVC (GPU fallback)")
         else:
-            model = SVC(kernel="linear", probability=True)
+            model = SVC(kernel="linear")
             print("[INFO] Using sklearn SVC (CPU)")
-        print(f"[INFO] Using {'GPU (cuML)' if USE_GPU else 'CPU (sklearn)'} for SVM")
+
+        print(f"[DEBUG] Model class: {type(model)}")
         start_time = time.time()
-        model.fit(X_train, y_train)
+
+        if USE_GPU and cudf is not None:
+            X_train_gpu = cudf.DataFrame(np.array(X_train, dtype=np.float32))
+            y_train_gpu = cudf.Series(np.array(y_train, dtype=np.int32))
+            X_val_gpu = cudf.DataFrame(np.array(X_val, dtype=np.float32))
+            model.fit(X_train_gpu, y_train_gpu)
+            preds = model.predict(X_val_gpu).to_numpy()
+            # ? Use decision scores instead of hard 0/1 probabilities
+            scores = model.decision_function(X_val_gpu).to_numpy()
+            #scores = get_scores(model, X_val_gpu)
+            #scores = scores.to_numpy() if hasattr(scores, "to_numpy") else scores
+        else:
+            X_train, y_train = np.array(X_train), np.array(y_train)
+            X_val, y_val = np.array(X_val), np.array(y_val)
+            model.fit(X_train, y_train)
+            preds = model.predict(X_val)
+            # ? Use decision scores on CPU too
+            scores = model.decision_function(X_val)
+            #scores = get_scores(model, X_val)
+
+        # (Your entire code as above until the end of the loop)
+
         elapsed = time.time() - start_time
         print(f"[INFO] Fold {fold}: Training completed in {elapsed:.2f} seconds")
-        preds = model.predict(X_val)
-        try:
-            probs = model.predict_proba(X_val)[:, 1]
-        except:
-            probs = [0.0]*len(preds)
+
         acc = accuracy_score(y_val, preds)
         print(f"[RESULT] Fold {fold} Accuracy: {acc * 100:.2f}%")
-        report = classification_report(y_val, preds, target_names=["fake", "real"])
-        print(report)
-        if REPORT_SAVE: save_report(report, fold)
-        if PREDICTION_SAVE: save_predictions(y_val, preds, probs, [f["filename"] for f in val_features_info], fold)
-        if FEATURE_SAVE: save_features(val_features_info, fold)
-        save_model(model, f"lbp_gpu_model_fold_{fold}.pkl")
-        print(f"[INFO] Saved model to lbp_gpu_model_fold_{fold}.pkl")
+        acc = accuracy_score(y_val, preds)
+        print(f"Accuracy: {acc * 100:.2f}%")
+
+        # Combine accuracy + classification report
+        report = classification_report(y_val, preds, target_names=["fake", "real"])  
+        full_report = f"Accuracy: {acc * 100:.2f}%\n\n{report}"
+
+        if REPORT_SAVE:
+            with open(f"classification_report_new_fold_{fold}.txt", "w") as f:
+               f.write(full_report)
+        if PREDICTION_SAVE:
+            save_predictions(y_val, preds, scores, [f["filename"] for f in val_features_info], fold)
+        if FEATURE_SAVE:
+            save_features(val_features_info, fold)
+        save_model(model, f"lbp_gpu_model_new_fold_{fold}.pkl")
+        print(f"[INFO] Saved model to lbp_gpu_model_new_fold_{fold}.pkl")
         logging.info(f"Completed fold {fold}")
+
+        # ? Fixed: Remove `probs`, replaced with `scores`
+        del X_train, y_train, X_val, y_val, preds, scores
+        gc.collect()
+
+    # ? Post-run folder check
+    print("\n[INFO] ======= Folder Content Check =======")
+    output_folders = [DIFF_DIR, CROP_MEDIAPIPE_DIR, BBOX_MEDIAPIPE_DIR, SKIPPED_DIR]
+    for folder in output_folders:
+        file_count = sum(len(files) for _, _, files in os.walk(folder)) if os.path.exists(folder) else 0
+        if file_count == 0:
+            print(f"[WARNING] ?? Folder '{folder}' is empty!")
+        else:
+            print(f"[INFO] ? Folder '{folder}' contains {file_count} files.")
+
 
 if __name__ == "__main__":
     main()
+
