@@ -1,6 +1,8 @@
+version: "3.9"
+
 services:
   deepfake-api:
-    image: deepfake_api_gpu:latest  
+    image: deepfake_api_gpu:latest
     build: .
     container_name: deepfake_api_gpu
     restart: unless-stopped
@@ -17,7 +19,6 @@ services:
       - SERVICE_BASE_URL=http://biosdk.credissuer.com:7500
       - ALLOWED_ORIGINS=http://localhost,http://biosdk.credissuer.com
     ports:
-      - "7500:8000"
+      - "7500:7500"
     volumes:
       - .:/app
-    runtime: nvidia
