@@ -13,9 +13,9 @@ USE_GPU = False
 try:
     import cupy as cp
     USE_GPU = True
-    print("[INFO] ✅ CuPy GPU arrays enabled for processing")
+    print("[INFO] âœ… CuPy GPU arrays enabled for processing")
 except ImportError:
-    print("[INFO] ⚠️ CuPy not available, using CPU numpy arrays")
+    print("[INFO] âš ï¸ CuPy not available, using CPU numpy arrays")
 
 # Setup logging
 logging.basicConfig(
@@ -34,8 +34,18 @@ CROP_MEDIAPIPE_DIR = os.path.join(BASE_DIR, "crops_mediapipe")
 mp_face_mesh = mp.solutions.face_mesh
 mp_face_detection = mp.solutions.face_detection
 
+# Ensure directories exist
+os.makedirs(BBOX_DIR, exist_ok=True)
+os.makedirs(CROP_DIR, exist_ok=True)
+os.makedirs(LANDMARK_DIR, exist_ok=True)
+os.makedirs(DIFF_DIR, exist_ok=True)
 os.makedirs(BBOX_MEDIAPIPE_DIR, exist_ok=True)
 os.makedirs(CROP_MEDIAPIPE_DIR, exist_ok=True)
+
+
+# -------------------------------
+# FACE ALIGNMENT
+# -------------------------------
 
 def align_face(image, left_eye, right_eye, desired_width=200, desired_height=200, tight_crop=True):
     try:
@@ -159,9 +169,14 @@ def detect_face_and_align(image, image_name, label, output_dirs):
                                 if len(aligned.shape) == 3:
                                     aligned = cv2.cvtColor(aligned, cv2.COLOR_BGR2GRAY)
                                 cv2.imwrite(os.path.join(CROP_DIR, label, image_name), aligned)
+                                aligned_path = os.path.join(CROP_DIR, label, image_name)
+                                cv2.imwrite(aligned_path, aligned)
+                                logging.info(f"[SAVED] Aligned face image: {aligned_path}")
+
                                 landmark_path = os.path.join(LANDMARK_DIR, label, image_name.replace(".jpg", ".json").replace(".png", ".json"))
                                 with open(landmark_path, 'w') as f:
                                     json.dump(landmarks, f)
+                                logging.info(f"[SAVED] Landmark JSON: {landmark_path}")
                                 aux_features = compute_aux_landmark_features(left_eye, right_eye)
                                 return aligned, aux_features
         return None, [0.0, 0.0]
@@ -218,5 +233,14 @@ def compute_ssim_diff(real_img, fake_img):
         logging.error(f"compute_ssim_diff error: {e}")
         return np.zeros((200, 200), dtype=np.uint8)
 
-def save_model(model, path): joblib.dump(model, path)
-def load_model(path): return joblib.load(path)
+# -------------------------------
+# MODEL SAVE / LOAD
+# -------------------------------
+def save_model(model, path):
+    joblib.dump(model, path)
+    logging.info(f"Model saved: {path}")
+
+def load_model(path):
+    model = joblib.load(path)
+    logging.info(f"Model loaded: {path}")
+    return model
